@@ -19,8 +19,13 @@ def load_base_model_and_tokenizer(model_name='unsloth/Qwen2.5-0.5B-Instruct-bnb-
     # TODO: call FastLanguageModel.from_pretrained with 4-bit loading and return (model, tokenizer)
     pass
 
-# Step 2 - count_total_parameters (not yet solved)
-# TODO: implement
+# Step 2 - count_total_parameters
+import torch.nn as nn
+def count_total_parameters(model):
+    c = 0
+    for param in model.parameters():
+        c += param.numel()
+    return c
 
 # Step 3 - is_model_4bit_quantized (not yet solved)
 # TODO: implement
